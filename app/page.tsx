@@ -63,9 +63,12 @@ export default function Home() {
               <span>Casting Call</span>
               <small>Now Open</small>
             </div>
-            <p className="hero-sub">
-              A feature film written by {SITE.writer} · Filming in {SITE.productionLocation}
+            <p className="dates-bar">
+              <span>Filming Dates</span>
+              <strong>{SITE.filmingDates}</strong>
+              <span>{SITE.productionLocation}</span>
             </p>
+            <p className="hero-sub">A feature film written by {SITE.writer}</p>
             <div className="hero-actions">
               <a href="#characters" className="btn btn-gold btn-lg">
                 Download Audition Sides
@@ -94,6 +97,9 @@ export default function Home() {
               <p>
                 Seven recurring roles for the feature film <em>Sleeping in Dirty Sheets</em>. Filming in{" "}
                 {SITE.productionLocation}.
+              </p>
+              <p className="dates-inline">
+                <strong>Filming dates: {SITE.filmingDatesLong}</strong>
               </p>
               <a href="#submit" className="btn btn-gold">
                 Audition Now
@@ -258,6 +264,9 @@ export default function Home() {
               <a href={castingMailto()}>{SITE.castingEmail}</a>
             </p>
             <p>{SITE.subjectInstruction}</p>
+            <p className="dates-inline">
+              <strong>Filming dates: {SITE.filmingDatesLong}</strong>
+            </p>
             <p className="muted">Production location: {SITE.productionLocation}</p>
             <a href={castingMailto()} className="btn btn-outline">
               Email the Casting Team

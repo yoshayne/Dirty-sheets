@@ -8,6 +8,9 @@ export const SITE = {
   castingEmail: "sleepingindirtysheets26@gmail.com",
   subjectInstruction: "Please include the character name in your email subject line.",
   productionLocation: "Charleston, South Carolina",
+  /** Filming dates, shown in bold across the site. */
+  filmingDates: "February 8–12, 2027",
+  filmingDatesLong: "February 8th to February 12th, 2027",
 } as const;
 
 /** mailto: link to the casting inbox, optionally with a character name in the subject. */

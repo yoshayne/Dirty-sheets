@@ -247,6 +247,11 @@ export default function AuditionForm() {
         )}
       </div>
 
+      <p className="dates-notice">
+        <strong>Filming dates: {SITE.filmingDatesLong}, in {SITE.productionLocation}.</strong> Please make sure you
+        are available during these dates before you submit.
+      </p>
+
       <button type="submit" className="btn btn-gold btn-lg" disabled={status.kind === "submitting"}>
         {status.kind === "submitting" ? "Submitting…" : "Submit Your Audition"}
       </button>

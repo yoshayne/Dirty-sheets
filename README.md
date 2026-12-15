@@ -133,7 +133,7 @@ Every email link and contact button on the site uses that file.
 ## 4. Social share image
 
 When the site link is shared (Facebook, Instagram DMs, iMessage, X, LinkedIn, WhatsApp, text messages),
-the preview shows `public/images/social-share.jpg` (1200 × 630). The preview settings are in `app/layout.tsx`.
+the preview shows `public/images/social-share-2027.jpg` (1200 × 630). The preview settings are in `app/layout.tsx`.
 
 - On Vercel the full image address is filled in automatically. On another host, or when you use your own
   domain, set `NEXT_PUBLIC_SITE_URL` to the site's address (e.g. `https://www.yourdomain.com`) so previews
