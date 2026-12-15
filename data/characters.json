@@ -1,0 +1,79 @@
+[
+  {
+    "id": "smitty",
+    "name": "Smitty",
+    "role": "The Husband",
+    "tagline": "A good man with no job and a marriage slipping away.",
+    "asWritten": "38–40, built, clean-cut, casual dress",
+    "image": "/images/characters/smitty.webp",
+    "sidesFile": "smitty-audition-sides.pdf",
+    "downloadName": "Smitty-Audition-Sides-Sleeping-in-Dirty-Sheets.pdf",
+    "sourcePages": [3, 4]
+  },
+  {
+    "id": "tara",
+    "name": "Tara",
+    "role": "The Wife",
+    "tagline": "Strong, wounded, and done pretending everything is fine.",
+    "asWritten": "37",
+    "image": "/images/characters/tara.webp",
+    "sidesFile": "tara-audition-sides.pdf",
+    "downloadName": "Tara-Audition-Sides-Sleeping-in-Dirty-Sheets.pdf",
+    "sourcePages": [5, 6]
+  },
+  {
+    "id": "keithy",
+    "name": "Keithy",
+    "role": "The Temptation",
+    "tagline": "Charming, reckless, and always one step too close.",
+    "asWritten": "38, brown-skinned, pretty boy, gold chains, dope-boy swagger",
+    "image": "/images/characters/keithy.webp",
+    "sidesFile": "keithy-audition-sides.pdf",
+    "downloadName": "Keithy-Audition-Sides-Sleeping-in-Dirty-Sheets.pdf",
+    "sourcePages": [7, 8]
+  },
+  {
+    "id": "keisha",
+    "name": "Keisha",
+    "role": "The Confidante",
+    "tagline": "She hears everything, and what she knows could change everything.",
+    "asWritten": "37, loop earrings, 27-piece",
+    "image": "/images/characters/keisha.webp",
+    "sidesFile": "keisha-audition-sides.pdf",
+    "downloadName": "Keisha-Audition-Sides-Sleeping-in-Dirty-Sheets.pdf",
+    "sourcePages": [9, 10]
+  },
+  {
+    "id": "lisa",
+    "name": "Lisa",
+    "role": "The Past",
+    "tagline": "A voice from Smitty's past that refuses to stay quiet.",
+    "asWritten": "36, light-skinned, very quiet",
+    "image": "/images/characters/lisa.webp",
+    "sidesFile": "lisa-audition-sides.pdf",
+    "downloadName": "Lisa-Audition-Sides-Sleeping-in-Dirty-Sheets.pdf",
+    "sourcePages": [11, 12]
+  },
+  {
+    "id": "james",
+    "name": "James",
+    "role": "The Friend",
+    "tagline": "Loyal on the surface, with his own reasons for staying close.",
+    "asWritten": "53–55, wise, older looking",
+    "image": "/images/characters/james.webp",
+    "sidesFile": "james-audition-sides.pdf",
+    "downloadName": "James-Audition-Sides-Sleeping-in-Dirty-Sheets.pdf",
+    "sourcePages": [13, 14]
+  },
+  {
+    "id": "cynthia",
+    "name": "Cynthia",
+    "role": "The Mother Figure",
+    "tagline": "She sees the truth before anyone is ready to hear it.",
+    "asWritten": "53–55, slim, still hipped to the latest generation",
+    "image": "/images/characters/cynthia.webp",
+    "sidesFile": "cynthia-audition-sides.pdf",
+    "downloadName": "Cynthia-Audition-Sides-Sleeping-in-Dirty-Sheets.pdf",
+    "sourcePages": [15, 16]
+  }
+]

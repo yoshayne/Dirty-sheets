@@ -1,0 +1,27 @@
+{
+  "name": "sleeping-in-dirty-sheets",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Casting call website for the feature film Sleeping in Dirty Sheets",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "split-sides": "node scripts/split-audition-sides.mjs",
+    "verify": "node scripts/verify-project.mjs"
+  },
+  "engines": {
+    "node": ">=18.18"
+  },
+  "dependencies": {
+    "next": "^15.5.29",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "pdf-lib": "^1.17.1",
+    "typescript": "^5.9.3"
+  }
+}
