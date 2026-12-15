@@ -173,7 +173,7 @@ export default function Home() {
                 <li>Download the audition sides for your role.</li>
                 <li>Record your two scenes with a reader. No physical contact.</li>
                 <li>Upload the video to YouTube (unlisted), Vimeo or similar.</li>
-                <li>Submit the form below with your headshot, resume and video link.</li>
+                <li>Submit the form below with your headshot, video link and (optional) acting resume.</li>
               </ol>
             </div>
           </div>

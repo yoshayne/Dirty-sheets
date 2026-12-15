@@ -60,7 +60,7 @@ transactional email API to email the casting inbox (sleepingindirtysheets26@gmai
 
 - subject `SLEEPING IN DIRTY SHEETS — AUDITION SUBMISSION — [CHARACTER NAME]`
 - the audition video link at the top, then name, email, phone, character, location, message, and date/time (Eastern time)
-- the **headshot and resume attached**
+- the **headshot attached**, plus the acting resume if the applicant included one (the resume is optional)
 - "Reply-To" set to the applicant, so pressing Reply answers them directly
 
 The form only shows the success message if Brevo confirms that it accepted the email. If the email
@@ -107,7 +107,7 @@ as a line starting with `[audition] Email delivery failed:`.
 | Item | Allowed | Max size |
 |---|---|---|
 | Headshot | JPG or PNG (WEBP is converted to JPG automatically) | 2.5 MB (large phone photos are shrunk automatically in the browser) |
-| Acting resume | PDF, DOC, DOCX | 1.5 MB |
+| Acting resume *(optional)* | PDF, DOC, DOCX | 1.5 MB |
 | Audition video | A **link** (YouTube unlisted, Vimeo, Dropbox, etc.) | — |
 
 These limits keep each submission under the ~4.5 MB request limit of hosts like Vercel and well within

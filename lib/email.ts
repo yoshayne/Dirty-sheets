@@ -48,6 +48,7 @@ export function buildEmail(s: AuditionSubmission, submittedAt: Date) {
     ["Phone", s.phone],
     ["Character", `${s.character.name} — ${s.character.role}`],
     ["Location", location],
+    ["Acting resume", s.resume ? "Attached" : "Not provided"],
     ["Submitted", when],
   ];
 
@@ -76,7 +77,9 @@ export function buildEmail(s: AuditionSubmission, submittedAt: Date) {
       <div style="font-size:12px;letter-spacing:2px;color:#6b6257;font-weight:bold">MESSAGE FROM APPLICANT</div>
       <div style="white-space:pre-wrap;margin-top:6px;font-size:15px">${s.message ? esc(s.message) : "<em>(none)</em>"}</div>
     </div>
-    <p style="margin-top:20px;font-size:13px;color:#6b6257">Attached: headshot (${esc(s.headshot.filename)}) and acting resume (${esc(s.resume.filename)}).<br>Reply to this email to respond to the applicant directly.</p>
+    <p style="margin-top:20px;font-size:13px;color:#6b6257">Attached: headshot (${esc(s.headshot.filename)})${
+      s.resume ? ` and acting resume (${esc(s.resume.filename)})` : ". No acting resume was provided"
+    }.<br>Reply to this email to respond to the applicant directly.</p>
   </div>
 </div></body></html>`;
 
@@ -90,7 +93,9 @@ export function buildEmail(s: AuditionSubmission, submittedAt: Date) {
     "Message from applicant:",
     s.message || "(none)",
     "",
-    `Attached: ${s.headshot.filename}, ${s.resume.filename}`,
+    s.resume
+      ? `Attached: ${s.headshot.filename}, ${s.resume.filename}`
+      : `Attached: ${s.headshot.filename} (no acting resume provided)`,
   ].join("\n");
 
   return { html, text };
@@ -103,7 +108,7 @@ export async function sendAuditionEmail(s: AuditionSubmission, submittedAt = new
   if (!configured || !apiKey || !senderEmail) return { ok: false, reason: "not_configured" };
 
   const { html, text } = buildEmail(s, submittedAt);
-  const totalBytes = s.headshot.bytes.length + s.resume.bytes.length;
+  const totalBytes = s.headshot.bytes.length + (s.resume?.bytes.length ?? 0);
   if (totalBytes > ATTACHMENT_LIMIT_BYTES) {
     // Cannot happen with the current upload limits; guarded so it never fails silently.
     return { ok: false, reason: "provider_error", detail: "Attachments exceed the email size limit." };
@@ -124,7 +129,7 @@ export async function sendAuditionEmail(s: AuditionSubmission, submittedAt = new
         textContent: text,
         attachment: [
           { name: s.headshot.filename, content: s.headshot.bytes.toString("base64") },
-          { name: s.resume.filename, content: s.resume.bytes.toString("base64") },
+          ...(s.resume ? [{ name: s.resume.filename, content: s.resume.bytes.toString("base64") }] : []),
         ],
         tags: ["audition-submission"],
       }),

@@ -15,7 +15,8 @@ export type AuditionSubmission = {
   videoUrl: string;
   message: string;
   headshot: ValidFile;
-  resume: ValidFile;
+  /** Optional: null when the applicant did not attach a resume. */
+  resume: ValidFile | null;
 };
 
 export type ValidationResult =
@@ -69,10 +70,11 @@ async function readFile(
   maxBytes: number,
   label: string,
   errors: Record<string, string>,
+  required = true,
 ): Promise<{ bytes: Buffer; type: string } | null> {
   const f = form.get(key);
   if (!f || typeof f === "string" || f.size === 0) {
-    errors[key] = `Please attach your ${label}.`;
+    if (required) errors[key] = `Please attach your ${label}.`;
     return null;
   }
   if (f.size > maxBytes) {
@@ -146,9 +148,10 @@ export async function validateSubmission(form: FormData): Promise<ValidationResu
     UPLOAD_LIMITS.resume.maxBytes,
     "acting resume",
     errors,
+    false, // the acting resume is optional
   );
 
-  if (Object.keys(errors).length > 0 || !character || !headshot || !resume) {
+  if (Object.keys(errors).length > 0 || !character || !headshot) {
     return { ok: false, errors };
   }
 
@@ -165,7 +168,9 @@ export async function validateSubmission(form: FormData): Promise<ValidationResu
       videoUrl,
       message,
       headshot: { filename: `${base}-Headshot.${EXT[headshot.type]}`, contentType: headshot.type, bytes: headshot.bytes },
-      resume: { filename: `${base}-Resume.${EXT[resume.type]}`, contentType: resume.type, bytes: resume.bytes },
+      resume: resume
+        ? { filename: `${base}-Resume.${EXT[resume.type]}`, contentType: resume.type, bytes: resume.bytes }
+        : null,
     },
   };
 }

@@ -212,8 +212,8 @@ export default function AuditionForm() {
           {err("headshot")}
         </label>
         <label className="field">
-          <span>Acting resume *</span>
-          <input name="resume" type="file" required accept={UPLOAD_LIMITS.resume.accept} {...aria("resume")} />
+          <span>Acting resume (optional)</span>
+          <input name="resume" type="file" accept={UPLOAD_LIMITS.resume.accept} {...aria("resume")} />
           <small>{UPLOAD_LIMITS.resume.label}</small>
           {err("resume")}
         </label>
