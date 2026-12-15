@@ -130,7 +130,19 @@ Every email link and contact button on the site uses that file.
 
 ---
 
-## 4. Running and deploying
+## 4. Social share image
+
+When the site link is shared (Facebook, Instagram DMs, iMessage, X, LinkedIn, WhatsApp, text messages),
+the preview shows `public/images/social-share.jpg` (1200 × 630). The preview settings are in `app/layout.tsx`.
+
+- On Vercel the full image address is filled in automatically. On another host, or when you use your own
+  domain, set `NEXT_PUBLIC_SITE_URL` to the site's address (e.g. `https://www.yourdomain.com`) so previews
+  point to the right place.
+- To replace the image, save a new 1200 × 630 JPG under the same name and redeploy.
+- Facebook keeps old previews for a while. After a change, paste the link into
+  https://developers.facebook.com/tools/debug/ and click **Scrape Again**.
+
+## 5. Running and deploying
 
 Requires [Node.js](https://nodejs.org) 18.18 or newer.
 
