@@ -1,16 +1,21 @@
-// Sends the audition notification email through Resend (https://resend.com).
-// Credentials are read from server-side environment variables only.
+// Sends the audition notification email through Brevo (https://www.brevo.com),
+// using its transactional email API. Credentials are read from server-side
+// environment variables only and never reach the browser.
 import type { AuditionSubmission } from "./validation";
 import { SITE } from "./site";
 
-// Resend accepts emails up to 40 MB including attachments. Our upload limits keep
-// submissions far below that, so the headshot and resume are always attached.
-const ATTACHMENT_LIMIT_BYTES = 38 * 1024 * 1024;
+// Brevo limits the total size of an email's attachments. Our upload limits
+// (2.5 MB + 1.5 MB) keep submissions well below it, so the headshot and resume
+// are always attached.
+const ATTACHMENT_LIMIT_BYTES = 8 * 1024 * 1024;
+
+const DEFAULT_SENDER_NAME = "Sleeping in Dirty Sheets Casting";
 
 export function emailConfigStatus() {
-  const apiKey = process.env.RESEND_API_KEY?.trim();
-  const from = process.env.RESEND_FROM_EMAIL?.trim();
-  return { configured: Boolean(apiKey && from), apiKey, from };
+  const apiKey = process.env.BREVO_API_KEY?.trim();
+  const senderEmail = process.env.BREVO_SENDER_EMAIL?.trim();
+  const senderName = process.env.BREVO_SENDER_NAME?.trim() || DEFAULT_SENDER_NAME;
+  return { configured: Boolean(apiKey && senderEmail), apiKey, senderEmail, senderName };
 }
 
 export function buildSubject(characterName: string): string {
@@ -94,8 +99,8 @@ export function buildEmail(s: AuditionSubmission, submittedAt: Date) {
 export type SendResult = { ok: true; id: string } | { ok: false; reason: "not_configured" | "provider_error"; detail?: string };
 
 export async function sendAuditionEmail(s: AuditionSubmission, submittedAt = new Date()): Promise<SendResult> {
-  const { configured, apiKey, from } = emailConfigStatus();
-  if (!configured) return { ok: false, reason: "not_configured" };
+  const { configured, apiKey, senderEmail, senderName } = emailConfigStatus();
+  if (!configured || !apiKey || !senderEmail) return { ok: false, reason: "not_configured" };
 
   const { html, text } = buildEmail(s, submittedAt);
   const totalBytes = s.headshot.bytes.length + s.resume.bytes.length;
@@ -106,21 +111,22 @@ export async function sendAuditionEmail(s: AuditionSubmission, submittedAt = new
 
   let res: Response;
   try {
-    // RESEND_API_URL is only for local testing against a mock server; leave it unset in production.
-    res = await fetch(process.env.RESEND_API_URL || "https://api.resend.com/emails", {
+    // BREVO_API_URL is only for local testing against a mock server; leave it unset in production.
+    res = await fetch(process.env.BREVO_API_URL || "https://api.brevo.com/v3/smtp/email", {
       method: "POST",
-      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+      headers: { "api-key": apiKey, "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify({
-        from,
-        to: [SITE.castingEmail],
-        reply_to: s.email,
+        sender: { name: senderName, email: senderEmail },
+        to: [{ email: SITE.castingEmail, name: "Sleeping in Dirty Sheets Casting" }],
+        replyTo: { email: s.email, name: s.fullName },
         subject: buildSubject(s.character.name),
-        html,
-        text,
-        attachments: [
-          { filename: s.headshot.filename, content: s.headshot.bytes.toString("base64") },
-          { filename: s.resume.filename, content: s.resume.bytes.toString("base64") },
+        htmlContent: html,
+        textContent: text,
+        attachment: [
+          { name: s.headshot.filename, content: s.headshot.bytes.toString("base64") },
+          { name: s.resume.filename, content: s.resume.bytes.toString("base64") },
         ],
+        tags: ["audition-submission"],
       }),
       signal: AbortSignal.timeout(20000),
     });
@@ -128,9 +134,10 @@ export async function sendAuditionEmail(s: AuditionSubmission, submittedAt = new
     return { ok: false, reason: "provider_error", detail: err instanceof Error ? err.message : String(err) };
   }
 
-  const body = (await res.json().catch(() => ({}))) as { id?: string; message?: string; name?: string };
-  if (!res.ok || !body.id) {
-    return { ok: false, reason: "provider_error", detail: `${res.status} ${body.name ?? ""} ${body.message ?? ""}`.trim() };
+  // Brevo answers 201 Created with { messageId } when it accepts the email.
+  const body = (await res.json().catch(() => ({}))) as { messageId?: string; code?: string; message?: string };
+  if (!res.ok || !body.messageId) {
+    return { ok: false, reason: "provider_error", detail: `${res.status} ${body.code ?? ""} ${body.message ?? ""}`.trim() };
   }
-  return { ok: true, id: body.id };
+  return { ok: true, id: body.messageId };
 }

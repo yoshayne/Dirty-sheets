@@ -39,7 +39,7 @@ export async function POST(req: NextRequest) {
 
   // 2. Configuration check — never pretend a submission went through.
   if (!emailConfigStatus().configured) {
-    console.error("[audition] RESEND_API_KEY / RESEND_FROM_EMAIL are not set — submission rejected.");
+    console.error("[audition] BREVO_API_KEY / BREVO_SENDER_EMAIL are not set — submission rejected.");
     return NextResponse.json({ ok: false, error: NOT_CONFIGURED_MESSAGE, notConfigured: true }, { status: 503 });
   }
 

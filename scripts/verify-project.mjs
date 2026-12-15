@@ -51,7 +51,7 @@ async function walk(dir, out = []) {
 }
 const files = await walk(root);
 const emailRe = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
-const allowedEmails = new Set([OFFICIAL, "noreply@anthropic.com", "onboarding@resend.dev", "casting@yourdomain.com"]);
+const allowedEmails = new Set([OFFICIAL, "noreply@anthropic.com", "casting@yourdomain.com"]);
 let driveHits = 0;
 for (const f of files) {
   if ((await stat(f)).size > 2_000_000) continue;

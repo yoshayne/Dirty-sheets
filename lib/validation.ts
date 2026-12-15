@@ -130,7 +130,7 @@ export async function validateSubmission(form: FormData): Promise<ValidationResu
   const headshot = await readFile(
     form,
     "headshot",
-    ["image/jpeg", "image/png", "image/webp"],
+    ["image/jpeg", "image/png"], // WEBP is converted to JPG in the browser; Brevo rejects WEBP attachments
     UPLOAD_LIMITS.headshot.maxBytes,
     "headshot",
     errors,

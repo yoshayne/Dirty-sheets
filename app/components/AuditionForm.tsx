@@ -12,9 +12,11 @@ type Status =
 
 const CONFIRM_TEXT = "I understand the audition requirements and have reviewed the content and intimacy notes.";
 
-// Large phone photos are shrunk in the browser so they fit the upload limit.
+// Large phone photos are shrunk in the browser so they fit the upload limit, and
+// WEBP images are converted to JPG (the email service only accepts JPG/PNG images).
 async function shrinkImage(file: File, maxBytes: number): Promise<File> {
-  if (file.size <= maxBytes || !file.type.startsWith("image/")) return file;
+  const isWebp = file.type === "image/webp" || /\.webp$/i.test(file.name);
+  if (!file.type.startsWith("image/") || (file.size <= maxBytes && !isWebp)) return file;
   try {
     const bitmap = await createImageBitmap(file);
     for (const maxSide of [2000, 1600, 1200]) {

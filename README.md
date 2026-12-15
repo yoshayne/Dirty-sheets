@@ -4,7 +4,7 @@ The casting call website for **Sleeping in Dirty Sheets**, a feature film writte
 Filming in Charleston, South Carolina.
 
 - Official casting email: **sleepingindirtysheets26@gmail.com**
-- Built with [Next.js](https://nextjs.org) (React). Audition emails are sent with [Resend](https://resend.com).
+- Built with [Next.js](https://nextjs.org) (React). Audition emails are sent with [Brevo](https://www.brevo.com).
 
 ---
 
@@ -53,58 +53,65 @@ npm run verify
 
 ---
 
-## 2. Audition submission email (Resend)
+## 2. Audition submission email (Brevo)
 
-When an applicant submits the form, the server checks every field and file, then emails the casting
-inbox (sleepingindirtysheets26@gmail.com) with:
+When an applicant submits the form, the server checks every field and file, then uses Brevo's
+transactional email API to email the casting inbox (sleepingindirtysheets26@gmail.com) with:
 
 - subject `SLEEPING IN DIRTY SHEETS — AUDITION SUBMISSION — [CHARACTER NAME]`
 - the audition video link at the top, then name, email, phone, character, location, message, and date/time (Eastern time)
 - the **headshot and resume attached**
 - "Reply-To" set to the applicant, so pressing Reply answers them directly
 
-The form only shows the success message if Resend confirms that it accepted the email. If the email
+The form only shows the success message if Brevo confirms that it accepted the email. If the email
 service is not set up, the form shows a notice that online submissions are not live yet and tells
 applicants to email the casting address. It never pretends a submission went through.
 
-### Setup (one time, about 10 minutes)
+### Setup (one time, about 15 minutes)
 
-1. Create a free account at **https://resend.com**. It is simplest to sign up **using
-   sleepingindirtysheets26@gmail.com**.
-2. In Resend, go to **API Keys → Create API Key** (permission: "Sending access"). Copy the key (starts with `re_`).
-3. Choose the "from" address:
-   - **Quick start:** `Sleeping in Dirty Sheets Casting <onboarding@resend.dev>`.
-     This test sender can only deliver to the email you signed up to Resend with, so it works only if
-     the Resend account is registered with sleepingindirtysheets26@gmail.com.
-   - **Recommended for launch:** in Resend go to **Domains → Add Domain**, add your website's domain,
-     add the DNS records it shows you, and wait until it shows "Verified". Then use an address on that domain, e.g.
-     `Sleeping in Dirty Sheets Casting <casting@yourdomain.com>`.
-4. Add these two **environment variables** on your hosting provider
-   (on Vercel: *Project → Settings → Environment Variables*), then redeploy:
+1. **Create the API key.** Log in to Brevo → click your name (top right) → **SMTP & API** → **API Keys**
+   tab → **Generate a new API key**. Copy it (it starts with `xkeysib-`).
+   Use the **API key**, not the "SMTP key". The site does not use SMTP.
+2. **Verify a sender address.** Brevo → **Senders, Domains & Dedicated IPs** → **Senders** → **Add a sender**.
+   - **Quick start:** add `sleepingindirtysheets26@gmail.com` and click the confirmation link Brevo emails to it.
+     This works, but because it is a free Gmail address, mail providers may treat it as less trustworthy.
+     Check Spam, and mark the first email as "Not spam".
+   - **Recommended for launch:** under **Domains**, add your website's domain, add the DNS records Brevo
+     shows you, and wait until it is "Authenticated". Then use an address on that domain, e.g. `casting@yourdomain.com`.
+3. **Allow your web host to use the key.** Brevo can block API calls from unknown IP addresses, and hosts
+   like Vercel use changing IP addresses. Go to Brevo → your name → **Security** → **Authorised IPs** and
+   **turn off IP blocking** (or "Deactivate blocking"). If you skip this, submissions fail with an
+   "unrecognised IP address" error, and the form correctly tells applicants their audition was NOT sent.
+4. **Add the settings to your host** (on Vercel: *Project → Settings → Environment Variables*), then redeploy:
 
 | Name | Value |
 |---|---|
-| `RESEND_API_KEY` | the key from step 2 |
-| `RESEND_FROM_EMAIL` | the "from" address from step 3 |
+| `BREVO_API_KEY` | the key from step 1 (`xkeysib-…`) |
+| `BREVO_SENDER_EMAIL` | the verified sender address from step 2 |
+| `BREVO_SENDER_NAME` | *(optional)* defaults to `Sleeping in Dirty Sheets Casting` |
 
 Optional: `NEXT_PUBLIC_SITE_URL` = your site's full address (e.g. `https://www.yourdomain.com`), used for link previews.
 
 **Never put the API key in the code or commit it to GitHub.** It is only read on the server. To test on
 your own computer, copy `.env.example` to `.env.local` and fill it in (`.env.local` is ignored by git).
 
-5. Test it: submit an audition on the live site using your own details, and confirm the email arrives
-   at sleepingindirtysheets26@gmail.com (check Spam the first time).
+5. **Test it:** submit an audition on the live site using your own details, and confirm the email arrives
+   at sleepingindirtysheets26@gmail.com (check Spam the first time). Brevo → **Transactional** → **Logs**
+   shows every email it sent and whether it was delivered.
+
+**If a submission fails,** the reason is written to your host's server logs (on Vercel: *Project → Logs*)
+as a line starting with `[audition] Email delivery failed:`.
 
 ### Upload rules
 
 | Item | Allowed | Max size |
 |---|---|---|
-| Headshot | JPG, PNG, WEBP | 2.5 MB (large phone photos are shrunk automatically in the browser) |
+| Headshot | JPG or PNG (WEBP is converted to JPG automatically) | 2.5 MB (large phone photos are shrunk automatically in the browser) |
 | Acting resume | PDF, DOC, DOCX | 1.5 MB |
 | Audition video | A **link** (YouTube unlisted, Vimeo, Dropbox, etc.) | — |
 
-These limits keep each submission under the ~4.5 MB request limit of hosts like Vercel and far below
-Resend's 40 MB email limit, so the headshot and resume are **always sent as attachments**. Applicants
+These limits keep each submission under the ~4.5 MB request limit of hosts like Vercel and well within
+Brevo's attachment limits, so the headshot and resume are **always sent as attachments**. Applicants
 are not asked to upload video files.
 
 ### Spam protection
@@ -155,7 +162,7 @@ app/page.tsx                       The website page (all sections)
 app/components/AuditionForm.tsx    The audition submission form
 app/api/submit-audition/route.ts   Server: checks the submission and sends the email
 lib/site.ts                        Casting email, location, upload limits
-lib/email.ts                       Builds and sends the email through Resend
+lib/email.ts                       Builds and sends the email through Brevo
 lib/validation.ts                  Server-side checks for every field and file
 data/characters.json               The seven characters (single source of truth)
 public/audition-sides/             The seven audition PDFs

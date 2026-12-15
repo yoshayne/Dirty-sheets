@@ -22,7 +22,7 @@ export function castingMailto(characterName?: string): string {
 export const UPLOAD_LIMITS = {
   headshot: {
     maxBytes: 2.5 * 1024 * 1024,
-    label: "JPG, PNG or WEBP, up to 2.5 MB",
+    label: "JPG or PNG, up to 2.5 MB",
     accept: ".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp",
   },
   resume: {
