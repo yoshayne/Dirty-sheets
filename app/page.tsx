@@ -68,7 +68,12 @@ export default function Home() {
               <strong>{SITE.filmingDates}</strong>
               <span>{SITE.productionLocation}</span>
             </p>
-            <p className="hero-sub">A feature film written by {SITE.writer}</p>
+            <p className="deadline">
+              Deadline to submit: <strong>{SITE.submissionDeadline}</strong>
+            </p>
+            <p className="hero-sub">
+              <span>Written by {SITE.writer}</span> · <span>Directed by {SITE.director}</span>
+            </p>
             <div className="hero-actions">
               <a href="#characters" className="btn btn-gold btn-lg">
                 Download Audition Sides
@@ -183,6 +188,9 @@ export default function Home() {
         <section id="submit" className="section form-band">
           <div className="container narrow">
             <h2 className="h-spaced">Submit Your Audition</h2>
+            <p className="deadline">
+              Deadline to submit: <strong>{SITE.submissionDeadline}</strong>
+            </p>
             <p className="lead center">
               All fields marked * are required. Submissions go directly to the casting team at{" "}
               <a href={`mailto:${SITE.castingEmail}`}>{SITE.castingEmail}</a>.
@@ -283,7 +291,7 @@ export default function Home() {
             Submit Your Audition
           </a>
           <p className="small muted footer-legal">
-            © {new Date().getFullYear()} Sleeping in Dirty Sheets · Written by {SITE.writer} ·{" "}
+            © {new Date().getFullYear()} Sleeping in Dirty Sheets · Written by {SITE.writer} · Directed by {SITE.director} ·{" "}
             <a href={`mailto:${SITE.castingEmail}`}>{SITE.castingEmail}</a>
           </p>
         </div>

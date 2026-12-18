@@ -19,10 +19,10 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: "Sleeping in Dirty Sheets — Casting Call Now Open",
   description:
-    "Casting call for Sleeping in Dirty Sheets, a feature film written by Larry Everett. Seven recurring roles. Filming February 8–12, 2027 in Charleston, South Carolina.",
+    "Casting call for Sleeping in Dirty Sheets, a feature film written by Larry Everett and directed by Felicia Rivers. Seven recurring roles. Deadline to submit: Monday, December 28, 2026. Filming February 8–12, 2027 in Charleston, South Carolina.",
   openGraph: {
     title: "Sleeping in Dirty Sheets — Casting Call Now Open",
-    description: "Some secrets don't wash out. Seven recurring roles. Filming February 8–12, 2027 in Charleston, South Carolina.",
+    description: "Some secrets don't wash out. Seven recurring roles. Submit by Monday, December 28, 2026. Filming February 8–12, 2027 in Charleston, South Carolina.",
     images: [shareImage],
     type: "website",
     siteName: "Sleeping in Dirty Sheets",
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Sleeping in Dirty Sheets — Casting Call Now Open",
-    description: "Some secrets don't wash out. Seven recurring roles. Filming February 8–12, 2027 in Charleston, South Carolina.",
+    description: "Some secrets don't wash out. Seven recurring roles. Submit by Monday, December 28, 2026. Filming February 8–12, 2027 in Charleston, South Carolina.",
     images: [shareImage],
   },
 };

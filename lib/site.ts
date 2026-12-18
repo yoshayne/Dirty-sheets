@@ -4,6 +4,7 @@ export const SITE = {
   title: "Sleeping in Dirty Sheets",
   tagline: "Some secrets don't wash out.",
   writer: "Larry Everett",
+  director: "Felicia Rivers",
   /** Official casting email. Audition submissions are delivered here. */
   castingEmail: "sleepingindirtysheets26@gmail.com",
   subjectInstruction: "Please include the character name in your email subject line.",
@@ -11,6 +12,8 @@ export const SITE = {
   /** Filming dates, shown in bold across the site. */
   filmingDates: "February 8–12, 2027",
   filmingDatesLong: "February 8th to February 12th, 2027",
+  /** Submission deadline, shown near the top of the page and above the form. */
+  submissionDeadline: "Monday, December 28, 2026",
 } as const;
 
 /** mailto: link to the casting inbox, optionally with a character name in the subject. */

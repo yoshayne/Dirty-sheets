@@ -46,7 +46,7 @@
   {
     "id": "lisa",
     "name": "Lisa",
-    "role": "The Quiet Friend",
+    "role": "The Past",
     "tagline": "Tara's quiet friend. She listens longer than anyone, and her few words land.",
     "asWritten": "36, light-skinned, very quiet",
     "image": "/images/characters/lisa.webp",
@@ -68,9 +68,9 @@
   {
     "id": "cynthia",
     "name": "Cynthia",
-    "role": "The Mother Figure",
-    "tagline": "James's wife, who raised Smitty as her own. She checks on her baby whether he likes it or not.",
-    "asWritten": "53–55, slim, still hipped to the latest generation",
+    "role": "The Stepmother",
+    "tagline": "Smitty's stepmother, James's wife. She sees the truth before anyone is ready to hear it.",
+    "asWritten": "53–55",
     "image": "/images/characters/cynthia.webp",
     "sidesFile": "cynthia-audition-sides.pdf",
     "downloadName": "Cynthia-Audition-Sides-Sleeping-in-Dirty-Sheets.pdf",
